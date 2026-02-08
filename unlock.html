@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock on Axiom</title>
+    <style>
+        :root {
+            --pink: #ff007f;
+            --dark: #0f1114;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .rocket-glow {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px var(--pink));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, white, #ccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .price-tag {
+            background: rgba(255, 0, 127, 0.1);
+            color: var(--pink);
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 12px;
+            display: inline-block;
+            font-size: 18px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 0, 127, 0.2);
+        }
+
+        .payment-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .payment-box:hover {
+            border-color: var(--pink);
+            background: rgba(255, 0, 127, 0.05);
+        }
+
+        .address-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--pink);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .address {
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+            color: #eee;
+        }
+
+        .input-group {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        input:focus {
+            border-color: var(--pink);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(255, 0, 127, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .logo-ring {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo-ring">
+            <span class="rocket-glow">🚀</span>
+        </div>
+        <div style="margin-top: 30px;">
+            <h1>Upgrade to Axiom</h1>
+            <p>Unlock the Axiom module and advanced scraping capabilities forever.</p>
+            <div class="price-tag">0.2 SOL</div>
+            <div class="payment-box" id="copyBtn">
+                <span class="address-label">Send SOL to this address</span>
+                <div class="address" id="walletAddr">8XgJ6ny1fNPJhfRBVpGF1faqvyU66pymGKKLfLDEpump</div>
+                <div style="font-size: 11px; color: var(--pink); margin-top: 10px;">Click to copy</div>
+            </div>
+            <div class="input-group">
+                <label style="font-size: 12px; color: #9ca3af; margin-left: 5px;">Transaction Signature (TxID)</label>
+                <input type="text" id="txId" placeholder="Paste your transaction hash here...">
+            </div>
+            <button class="btn" id="verifyBtn">Verify & Unlock</button>
+            <div class="footer-note">
+                Activation is instant after transaction verification.
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast">Address copied!</div>
+    <script src="unlock.js"></script>
+</body>
+
+</html>
